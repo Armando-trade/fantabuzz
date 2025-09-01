@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>FantaBuzz</title>
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>FantaBuzz Login</h1>
+
+  <div id="loginArea">
+    <input id="squadra" placeholder="Squadra">
+    <input id="password" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <div id="buzzArea" style="display:none;">
+    <h2 id="teamName"></h2>
+    <input id="allenatore" placeholder="Nome allenatore">
+    <button onclick="buzz()">BUZZ!</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    // ⚠️ cambia con il link del server su Render dopo il deploy
+    const socket = io();
+
+    function login() {
+      const squadra = document.getElementById("squadra").value.toLowerCase();
+      const password = document.getElementById("password").value;
+      socket.emit("login", { squadra, password });
+    }
+
+    socket.on("login_ok", (data) => {
+      document.getElementById("teamName").innerText = "Squadra: " + data.squadra;
+      document.getElementById("loginArea").style.display = "none";
+      document.getElementById("buzzArea").style.display = "block";
+    });
+
+    socket.on("login_error", (msg) => {
+      document.getElementById("error").innerText = msg;
+    });
+
+    function buzz() {
+      const allenatore = document.getElementById("allenatore").value || "Anonimo";
+      socket.emit("buzz", { allenatore });
+      document.getElementById("status").innerText = "Buzz inviato!";
+    }
+  </script>
+</body>
+</html>
