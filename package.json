@@ -1,0 +1,13 @@
+{
+  "name": "fantabuzz",
+  "version": "1.0.0",
+  "description": "Sistema di buzz per FantaAsta",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}
